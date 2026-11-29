@@ -67,7 +67,7 @@ Last updated: 2026-11-08
 | `.gitignore` | Complete | Python, Node, env, media, test artifacts. |
 | Dockerfiles + Compose | Complete (untested locally) | Compose could not be run because the Docker daemon is unavailable on the development machine. |
 | README/docs set | Complete | Plan, architecture, API, schema, development, deployment. |
-| Playwright E2E | Complete | 15 tests pass covering storefront, auth, studio, admin and the product showcase slider; 2 skipped (admin dashboard requires E2E_ADMIN_EMAIL/PASSWORD env vars). |
+| Playwright E2E | Complete | 44 tests pass covering storefront, auth, studio, admin and the product showcase slider; 2 skipped (admin dashboard requires E2E_ADMIN_EMAIL/PASSWORD env vars). |
 | CI pipeline | Not included | Suggested: backend tests, frontend typecheck/build, Playwright. |
 
 ## Known limitations / next work

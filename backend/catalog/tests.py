@@ -221,19 +221,23 @@ class CatalogApiTests(TempMediaTestCase):
 
 
 class SeedIfEmptyCommandTests(TestCase):
-    def test_skips_when_catalog_already_has_products(self):
-        make_product()
+    def test_clears_existing_products_then_seeds(self):
+        existing = make_product()[0]
+        self.assertTrue(Product.objects.filter(pk=existing.pk).exists())
         output = StringIO()
 
-        call_command("seed_if_empty", stdout=output)
-
-        self.assertIn("skipping demo seed", output.getvalue())
-
-    @patch("catalog.management.commands.seed_if_empty.call_command")
-    def test_seeds_without_demo_customer_when_catalog_is_empty(self, seed_demo):
-        output = StringIO()
-
-        call_command("seed_if_empty", stdout=output)
+        with patch("catalog.management.commands.seed_if_empty.call_command") as seed_demo:
+            call_command("seed_if_empty", stdout=output)
 
         seed_demo.assert_called_once_with("seed_demo", no_demo_customer=True)
-        self.assertIn("Empty catalog detected", output.getvalue())
+        self.assertIn("Cleared existing products", output.getvalue())
+        self.assertFalse(Product.objects.filter(pk=existing.pk).exists())
+
+    def test_seeds_catalog_from_empty(self):
+        output = StringIO()
+
+        with patch("catalog.management.commands.seed_if_empty.call_command") as seed_demo:
+            call_command("seed_if_empty", stdout=output)
+
+        seed_demo.assert_called_once_with("seed_demo", no_demo_customer=True)
+        self.assertIn("Cleared existing products", output.getvalue())

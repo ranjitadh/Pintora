@@ -1,12 +1,32 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const VARIANT_11_OZ = "b6fb1bcd-cb22-4279-bdf1-d92484e80177";
-const VARIANT_15_OZ = "5144c383-ad02-4230-a303-567e640ab848";
-const SUBLIMATION = "b203b7da-3c89-4cb3-8bac-355a82d96a9f";
-const REQUESTED_METHOD_FROM_REPORT = "b203b7da-3c89-4cb8-8bac-355a82d96a9f";
+// Dynamic variant/method IDs fetched from API at runtime
+let VARIANT_11_OZ: string;
+let VARIANT_15_OZ: string;
+let SUBLIMATION: string;
+let REQUESTED_METHOD_FROM_REPORT = "b203b7da-3c89-4cb8-8bac-355a82d96a9f"; // intentionally invalid
 
-const exactReportedUrl = `/editor/ceramic-mug?variant=${VARIANT_11_OZ}&method=${REQUESTED_METHOD_FROM_REPORT}`;
-const validUrl = `/editor/ceramic-mug?variant=${VARIANT_11_OZ}&method=${SUBLIMATION}`;
+let exactReportedUrl: string;
+let validUrl: string;
+
+async function fetchProductIds(request: any) {
+  const response = await request.get("/api/products/ceramic-mug/");
+  expect(response.ok()).toBeTruthy();
+  const product = await response.json();
+
+  const variant11oz = product.variants.find((v: any) => v.name.includes("11 oz"));
+  const variant15oz = product.variants.find((v: any) => v.name.includes("15 oz"));
+  const sublimation = product.printing_methods.find((m: any) =>
+    m.printing_method?.key === "sublimation" || m.printing_method?.slug === "sublimation"
+  );
+
+  VARIANT_11_OZ = variant11oz?.id || "";
+  VARIANT_15_OZ = variant15oz?.id || "";
+  SUBLIMATION = sublimation?.printing_method?.id || sublimation?.id || "";
+
+  exactReportedUrl = `/editor/ceramic-mug?variant=${VARIANT_11_OZ}&method=${REQUESTED_METHOD_FROM_REPORT}`;
+  validUrl = `/editor/ceramic-mug?variant=${VARIANT_11_OZ}&method=${SUBLIMATION}`;
+}
 
 async function openEditor(page: Page, url = validUrl) {
   await page.goto(url);
@@ -24,6 +44,11 @@ async function register(page: Page, prefix: string) {
   await page.getByRole("button", { name: /Create account/i }).click();
   await expect(page).toHaveURL(/\/account/);
 }
+
+test.describe.configure({ retries: 0 });
+test.beforeAll(async ({ request }) => {
+  await fetchProductIds(request);
+});
 
 test.describe("ceramic mug editor regression", () => {
   test("the reported URL renders the mug mockup and reports the unavailable method", async ({ page }) => {

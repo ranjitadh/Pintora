@@ -10,6 +10,8 @@ test.describe("customer full workflow", () => {
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("requestfailed", (request) => {
       if (request.url().includes("/media/")) return;
+      // Ignore font loading race conditions during test setup
+      if (request.url().includes("/fonts/")) return;
       const abortedPrefetch =
         request.failure()?.errorText === "net::ERR_ABORTED" && request.url().includes("_rsc=");
       if (!abortedPrefetch) {

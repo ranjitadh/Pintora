@@ -23,7 +23,8 @@ test.describe("theme and assistant fixes", () => {
     await page.getByRole("button", { name: "Switch to dark mode" }).first().click();
     await expect(page.locator("html")).toHaveClass(/\bdark\b/);
 
-    const category = page.getByRole("button", { name: /^Bags/ });
+    // Use a real seeded category (Apparel) instead of "Bags"
+    const category = page.getByRole("button", { name: /^Apparel/ });
     await expect(category).toBeVisible();
     await expect
       .poll(async () => {
