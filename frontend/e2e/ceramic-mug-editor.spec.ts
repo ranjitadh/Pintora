@@ -17,7 +17,7 @@ async function fetchProductIds(request: any) {
   const variant11oz = product.variants.find((v: any) => v.name.includes("11 oz"));
   const variant15oz = product.variants.find((v: any) => v.name.includes("15 oz"));
   const sublimation = product.printing_methods.find((m: any) =>
-    m.printing_method?.key === "sublimation" || m.printing_method?.slug === "sublimation"
+    m.printing_method?.slug === "sublimation"
   );
 
   VARIANT_11_OZ = variant11oz?.id || "";

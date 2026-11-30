@@ -7,6 +7,9 @@ python-dotenv==1.0.1
 Pillow==10.4.0
 celery==5.3.6
 redis==5.0.8
+# Note: Celery 5.3.x requires redis-py >= 6.1.0 for async tasks
+# For E2E testing with CELERY_TASK_ALWAYS_EAGER=true, this is fine
+# For production with Celery workers, upgrade redis to >= 6.1.0
 psycopg2-binary==2.9.9
 gunicorn==22.0.0
 whitenoise==6.7.0

@@ -30,6 +30,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgres://printora:printora@db:5432/printora}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
       DJANGO_SERVE_MEDIA: ${DJANGO_SERVE_MEDIA:-true}
+      CELERY_TASK_ALWAYS_EAGER: ${CELERY_TASK_ALWAYS_EAGER:-true}
       CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/0}
       CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-redis://redis:6379/1}
     command: >
