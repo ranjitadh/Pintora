@@ -170,7 +170,7 @@ export function ShopContent({
             />
             <video
               ref={videoRef}
-              className="shop-hero-bg"
+              className="shop-hero-bg video"
               src="/studio/shop-studio.mp4"
               poster="/studio/shop-studio-poster.jpg"
               autoPlay

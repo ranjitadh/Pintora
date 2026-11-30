@@ -78,7 +78,7 @@ export default function HomePage() {
               className="home-hero-bg"
             />
             <video
-              className="home-hero-bg"
+              className="home-hero-bg video"
               src="/studio/home-studio.mp4"
               poster="/studio/shop-studio-poster.jpg"
               autoPlay

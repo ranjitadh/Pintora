@@ -148,6 +148,9 @@ body {
     object-fit: cover;
     object-position: 54% 46%;
   }
+  .shop-hero-bg.video {
+    z-index: 2;
+  }
   .shop-hero-scrim {
     position: absolute;
     inset: 0;
@@ -399,6 +402,9 @@ html.dark .hover\:text-ink:hover {
   height: 100%;
   object-fit: cover;
   object-position: 50% 44%;
+}
+.home-hero-bg.video {
+  z-index: 2;
 }
 .home-hero-scrim {
   position: absolute;
