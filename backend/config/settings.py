@@ -8,7 +8,7 @@ from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / ".env", override=False)
 
 
 def env_bool(name: str, default: bool = False) -> bool:
@@ -192,6 +192,10 @@ ALLOWED_IMAGE_HOSTS = [
 
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "redis://localhost:6379/1")
+# For E2E testing and local development, use eager mode (synchronous) by default
+# This ensures exports work without Redis when running tests or local dev
+# Production (Docker) sets CELERY_TASK_ALWAYS_EAGER=false and provides Redis
+# Playwright's webServer.env sets CELERY_TASK_ALWAYS_EAGER=true for E2E tests
 CELERY_TASK_ALWAYS_EAGER = env_bool("CELERY_TASK_ALWAYS_EAGER", True)
 
 # Optional AI provider for the MerchPress Assistant. When no provider/API key is

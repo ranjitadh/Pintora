@@ -22,7 +22,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: ".venv/bin/python manage.py runserver 127.0.0.1:8000 --noreload",
+      command: "sh -c '.venv/bin/python manage.py migrate --noinput && .venv/bin/python manage.py seed_if_empty && .venv/bin/python manage.py runserver 127.0.0.1:8000 --noreload'",
       cwd: "../backend",
       url: "http://127.0.0.1:8000/api/health/",
       reuseExistingServer: !process.env.CI,
@@ -32,10 +32,11 @@ export default defineConfig({
         THROTTLE_USER: "5000/min",
         THROTTLE_AUTH: "1000/min",
         THROTTLE_UPLOAD: "1000/hour",
+        CELERY_TASK_ALWAYS_EAGER: "true",
       },
     },
     {
-      command: "npm run dev -- -p 3100",
+      command: "npm run dev",
       cwd: ".",
       url: baseURL,
       reuseExistingServer: !process.env.CI,
